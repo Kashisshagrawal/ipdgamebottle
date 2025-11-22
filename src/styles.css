@@ -1,0 +1,102 @@
+:root{
+    --bg1:#e6f4ff; --bg2:#cfeafe; --card:#ffffff; --ink:#0f172a;
+    --muted:#475569; --chip:#fde68a; --chip-info:#bfdbfe; --success:#16a34a;
+    --error:#dc2626; --shadow: 0 10px 30px -10px rgba(2,132,199,.25);
+  }
+  
+  /* Reset */
+  *{ box-sizing:border-box; }
+  html,body,#root{ height:100%; }
+  body{
+    margin:0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color:var(--ink); background: linear-gradient(to bottom, var(--bg1), var(--bg2));
+  }
+  
+  /* Layout */
+  .container{ max-width:1000px; margin:0 auto; padding:40px 16px; }
+  .header{ margin-bottom:18px; }
+  .title{ font-size:34px; margin:0; font-weight:800; }
+  .subtitle{ margin:6px 0 0; color:var(--muted); }
+  
+  /* Grid */
+  .game-grid{ display:grid; gap:14px; }
+  
+  /* Card */
+  .card{ background:var(--card); border:1px solid #e5e7eb; border-radius:14px; padding:14px; box-shadow:var(--shadow); }
+  .glass{ background:rgba(255,255,255,.85); backdrop-filter: blur(6px); }
+  
+  /* Text */
+  .card-title{ margin:0 0 6px; font-size:20px; }
+  .card-subtitle{ margin:0 0 8px; font-size:16px; }
+  .muted{ color:var(--muted); }
+  
+  /* small UI pieces */
+  .chip{ border-radius:999px; background:var(--chip); padding:6px 12px; font-weight:700; }
+  .chip.info{ background:var(--chip-info); }
+  
+  /* Row helpers */
+  .row{ display:flex; align-items:center; }
+  .row.between{ justify-content:space-between; gap:12px; }
+  .gap{ gap:8px; }
+  .mt{ margin-top:10px; }
+  
+  /* Buttons */
+  .btn{ border-radius:10px; border:1px solid #d1d5db; background:#fff; padding:8px 12px; cursor:pointer; }
+  .btn:hover{ background:#f8fafc; }
+  .btn.primary{ background:#0ea5e9; color:#fff; border-color:transparent; box-shadow:0 8px 20px -6px rgba(14,165,233,.4); }
+  .btn.primary:hover{ background:#0b86bf; }
+  
+  /* Feedback */
+  .feedback{ margin-left:auto; font-weight:600; }
+  .feedback.ok{ color:var(--success); }
+  .feedback.err{ color:var(--error); }
+  
+  /* Editor */
+  .editor-wrap{ height:260px; border:1px solid #e5e7eb; border-radius:12px; overflow:hidden; }
+  
+  /* Ocean */
+  .ocean{ position:relative; height:260px; border:1px solid #bae6fd; border-radius:14px; overflow:hidden;
+    background: linear-gradient(to bottom, #e0f2fe 0%, #c7e7fd 50%, #9bd3fa 50%, #6cbcf2 100%); box-shadow: inset 0 10px 30px -12px rgba(2,132,199,.35);
+  }
+  .sun{ position:absolute; left:20px; top:-14px; width:72px; height:72px; border-radius:50%; background:#fde047; filter: blur(1px); }
+  .cloud{ position:absolute; height:22px; background:rgba(255,255,255,.75); border-radius:999px; filter: blur(1px); }
+  .cloud-a{ left:100px; top:8px; width:120px; }
+  .cloud-b{ left:300px; top:26px; width:160px; }
+  
+  /* waves */
+  .wave{ position:absolute; bottom:0; left:0; width:220%; height:96px; fill:#60a5fa; animation: wave 8s linear infinite; }
+  .wave-1{ fill:#60a5fa; animation-duration:7s; }
+  .wave-2{ fill:#3b82f6; opacity:.85; animation-duration:9s; height:110px; }
+  .wave-3{ fill:#2563eb; opacity:.9; animation-duration:12s; height:128px; }
+  
+  @keyframes wave{ 0%{ transform:translateX(0) } 100%{ transform:translateX(-50%) } }
+  
+  /* bottle */
+  .bottle-wrap{ position:absolute; bottom:110px; left:16px; transform-origin:center; }
+  .bottle{ animation: bob 2s ease-in-out infinite; }
+  @keyframes bob{ 0%,100%{transform:translateY(0) rotate(-4deg)} 50%{transform:translateY(-6px) rotate(-2deg)} }
+  
+  /* sailing animation when success */
+  .bottle-wrap.sailing{ animation: sail 4s linear forwards; }
+  @keyframes sail{ from{ left:16px } to{ left: calc(100% - 140px) } }
+  
+  .speech{ position:absolute; left:90px; top:-46px; background:rgba(255,255,255,.95); padding:6px 10px; border-radius:10px;
+    border:1px solid #e5e7eb; box-shadow: 0 10px 30px -12px rgba(2,132,199,.35); font-weight:700; animation: fadeIn .3s ease both; }
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:translateY(0)} }
+  
+  /* Console */
+  .console-grid{ display:flex; gap:12px; margin-top:12px; }
+  .console-box{ flex:1; border-radius:10px; border:1px solid #e6eef9; background:#0b1220; color:#e6eef9; padding:8px; min-height:96px; }
+  .console-title{ color:#cbd5e1; font-weight:700; margin-bottom:6px; }
+  .console-area{ background:transparent; border:0; color:#e6eef9; margin:0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace; font-size:14px; }
+  .console-logs{ margin-top:12px; }
+  .console-log-area{ background:#0b1220; color:#e6eef9; padding:12px; border-radius:8px; border:1px solid #e6eef9; white-space:pre-wrap; font-family: ui-monospace, monospace; }
+  
+  /* Hints list */
+  .list{ margin:8px 0 0 18px; color:var(--muted); }
+  
+  /* small responsive */
+  @media (max-width:880px){
+    .console-grid{ flex-direction:column; }
+  }
+  
